@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Handwriting · Writing desk</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b3b;--muted:#526272;--blue:#174e83;--blue-dark:#103658;--line:#d5dde3;--white:#fff;--surface:#f7f8f6;--canvas:#e7ebe9;--radius:10px;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--surface)}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;min-width:0}
+    button,input,select,textarea{font:inherit}
+    button,select,input[type="range"]{cursor:pointer}
+    button:disabled{cursor:default;opacity:.48}
+    :focus-visible{outline:2px solid #1665a9;outline-offset:3px}
+    .mast{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center}
+    .mast-inner{width:min(1360px,100%);margin:auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:650;letter-spacing:-.02em;white-space:nowrap}
+    .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;color:#fff;background:var(--blue-dark)}
+    svg.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .local{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:7px}
+    .local .icon{width:15px;height:15px}
+    main{max-width:1360px;margin:auto;padding:26px 40px 32px}
+    h1{margin:0 0 25px;font:400 clamp(29px,3.8vw,46px)/1.08 Georgia,serif;letter-spacing:-.043em}
+    .workspace{min-width:0;display:grid;grid-template-columns:minmax(320px,382px) minmax(0,1fr);gap:20px;align-items:start}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);min-width:0;overflow:hidden}
+    .editor{padding:21px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+    h2,.form-title{font-size:15px;font-weight:650;margin:0;letter-spacing:-.012em}
+    .text-button{background:none;border:0;padding:5px 0;color:var(--blue);font-size:13px;font-weight:600;white-space:nowrap}
+    .text-button:hover{text-decoration:underline}
+    .text-actions{display:flex;align-items:center;gap:12px}
+    .jump{display:none}
+    textarea{width:100%;height:221px;min-height:145px;resize:vertical;display:block;padding:13px 14px;border:1px solid #b7c5cf;border-radius:6px;color:var(--ink);background:#fcfdfc;font-size:14px;line-height:1.65}
+    textarea::placeholder{color:var(--muted)}
+    .below-text{margin-top:7px;min-height:23px;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+    .warning{margin:7px 0 10px;padding:8px 10px;background:#fff4df;color:#6b3b12;border:1px solid #e6ca9b;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
+    [hidden]{display:none!important}
+    .settings{border-top:1px solid var(--line);margin-top:11px;padding-top:16px;display:grid;gap:13px}
+    .fields{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:11px}
+    label{display:block;color:#344a5d;font-size:12px;font-weight:600}
+    select,input[type="number"]{height:35px;margin-top:5px;width:100%;color:var(--ink);background:white;border:1px solid #b7c5cf;border-radius:6px;padding:0 7px;font-size:13px}
+    .layout-options{display:grid;gap:12px;padding:11px 0;border-block:1px solid var(--line)}
+    .layout-option{display:grid;gap:8px}
+    .details-fields{padding:0 0 0 23px;display:grid;gap:7px}
+    .layout-options .form-field{max-width:145px}
+    .hint,.fit-result{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+    .fit-result{padding:8px 10px;background:#eef3f6;color:#2d485c;border-radius:6px;min-width:0;overflow-wrap:anywhere}
+    .fit-result[data-kind="warning"]{background:#fff4df;color:#6b3b12}
+    .grid-origin{color:#344a5d;overflow-wrap:anywhere;font-size:12px}
+    .grid-origin summary{cursor:pointer;font-weight:600;margin:2px 0 7px}
+    .grid-origin .fields{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:7px}
+    .slider-head{display:flex;justify-content:space-between;gap:6px;align-items:center}
+    output{font-size:12px;color:#344a5d;font-variant-numeric:tabular-nums}
+    input[type="range"]{width:100%;height:21px;margin:6px 0 0;accent-color:var(--blue)}
+    .check{display:flex;align-items:flex-start;gap:8px;line-height:1.4;font-weight:500;cursor:pointer}
+    .check input{margin:2px 0 0;accent-color:var(--blue);width:15px;height:15px;flex:none}
+    .primary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:43px;width:100%;background:var(--blue-dark);color:#fff;border:0;border-radius:6px;padding:8px 11px;font-size:14px;font-weight:650}
+    .primary:hover:not(:disabled){background:var(--blue)}
+    .preview-head{min-height:53px;padding:8px 15px 8px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .preview-actions,.pages{display:flex;align-items:center;gap:7px;white-space:nowrap}
+    .pages{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .preview-actions select{width:auto;margin:0;height:30px;font-size:12px;padding:0 6px}
+    .small{width:31px;height:31px;display:grid;place-items:center;padding:0;border:1px solid #c0cbd2;border-radius:6px;background:#fff;color:var(--ink)}
+    .small:hover:not(:disabled){background:#edf4f8}
+    .small .icon{width:15px;height:15px}
+    .canvas{height:clamp(470px,calc(100vh - 217px),900px);min-width:0;overflow:auto;background:var(--canvas);padding:24px;overscroll-behavior:contain;border-block:1px solid var(--line)}
+    .sheet{margin:0 auto;width:var(--sheet-width,min(100%,575px));background:white;box-shadow:0 2px 10px #172b3b19;outline:1px solid #cfd7d4;line-height:0}
+    .sheet>svg{display:block;width:100%;height:auto;overflow:hidden}
+    .preview-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:35px;padding:7px 16px;font-size:12px;color:var(--muted)}
+    .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    @media(max-width:950px){.mast-inner,main{padding-inline:24px}.workspace{grid-template-columns:minmax(280px,325px) minmax(0,1fr);gap:14px}.editor{padding:16px}.canvas{padding:18px}}
+    @media(max-width:735px){.mast-inner,main{padding-inline:14px}.mast{height:53px}.local{font-size:11px}.workspace{grid-template-columns:minmax(0,1fr)}main{padding-top:18px}h1{margin-bottom:17px}textarea{height:163px;font-size:16px}.canvas{height:530px;padding:13px}.preview-head{padding-inline:12px}.preview-foot{padding-inline:12px}.jump{display:inline;color:var(--blue);font-weight:600;white-space:nowrap}#view{scroll-margin-top:12px}}
+    @media(max-width:360px){.local .icon{display:none}.pages{gap:4px}.preview-actions{gap:4px}.small{width:28px}.section-head{gap:4px}}
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand"><span class="mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19l1-5L16.3 3.7a2.1 2.1 0 013 3L9 17zM13 7l4 4M5 20h15"/></svg></span>My Handwriting</div>
+      <div class="local"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v2"/></svg>Works offline</div>
+    </div>
+  </header>
+  <main>
+    <h1>Write in your own hand</h1>
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="text-label">
+        <div class="section-head"><h2 id="text-label">Your text</h2><div class="text-actions"><button class="text-button" id="clear" type="button" aria-label="Clear text">Clear</button><button class="text-button" id="example" type="button">Use example</button></div></div>
+        <textarea id="text" spellcheck="false" aria-labelledby="text-label" aria-describedby="warning" placeholder="Write or paste your text here…"></textarea>
+        <div class="below-text"><span id="chars"></span><span id="export-status" role="status"></span><a class="jump" href="#view">View page ↓</a></div>
+        <p id="warning" class="warning" role="status" hidden></p>
+        <div class="settings" aria-labelledby="settings-title">
+          <h2 class="form-title" id="settings-title">Writing settings</h2>
+          <div class="fields">
+            <label>Variant<select id="variant"><option value="mix">Mixed</option><option value="A">Style A</option><option value="B">Style B</option><option value="C">Style C</option></select></label>
+            <label>Paper<select id="paper"><option value="A5">A5</option><option value="A4">A4</option></select></label>
+          </div>
+          <div class="size"><div class="slider-head"><label for="size" id="size-label">Letter size</label><output id="size-value" for="size">150 %</output></div><input id="size" type="range" min="70" max="230" value="150" step="5"></div>
+          <div class="layout-options" aria-label="Distribución en el papel">
+            <div class="layout-option">
+              <label class="check"><input type="checkbox" id="fit">Fit to a number of pages</label>
+              <div id="fit-options" class="details-fields" hidden>
+                <label class="form-field">Target pages<input id="target" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+                <p class="hint">Leave a blank line between paragraphs.</p>
+              </div>
+            </div>
+            <div class="layout-option">
+              <label class="check"><input type="checkbox" id="grid-mode">Grid paper</label>
+              <div id="grid-options" class="details-fields" hidden>
+                <label class="form-field">Grid square (mm)<input id="grid-cell" type="number" min="1" max="20" step="0.1" value="5" inputmode="decimal"></label>
+                <details class="grid-origin">
+                  <summary>Align to my paper</summary>
+                  <p class="hint">Measure the first grid intersection from the left and top edges.</p>
+                  <div class="fields">
+                    <label>Left (mm)<input id="grid-x" type="number" min="0" step="0.1" value="0" inputmode="decimal"></label>
+                    <label>Top (mm)<input id="grid-y" type="number" min="0" step="0.1" value="0" inputmode="decimal"></label>
+                  </div>
+                </details>
+              </div>
+            </div>
+            <p class="fit-result" id="fit-result" role="status" hidden></p>
+          </div>
+          <label class="check"><input type="checkbox" id="linear">Line-only SVG <span class="sr">for plotter converters</span></label>
+          <button type="button" class="primary" id="download" disabled><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span id="download-label">Download SVG</span></button>
+        </div>
+      </section>
+      <section class="panel" id="view" tabindex="-1" aria-labelledby="preview-title">
+        <div class="preview-head">
+          <h2 id="preview-title">Preview</h2>
+          <div class="preview-actions">
+            <div class="pages" id="pager">
+              <button class="small" id="previous" type="button" aria-label="Previous page" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+              <span id="page-number" aria-live="polite">1 / 1</span>
+              <button class="small" id="next" type="button" aria-label="Next page" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+            <label class="sr" for="zoom">Preview zoom</label><select id="zoom"><option value="1">Fit</option><option value="1.35">135 %</option><option value="1.75">175 %</option><option value="2.25">225 %</option></select>
+          </div>
+        </div>
+        <div id="canvas" class="canvas" tabindex="0" aria-label="Scrollable written page"><div class="sheet" id="sheet"></div></div>
+        <div class="preview-foot"><span id="paper-dimensions">A5 · 148 × 210 mm</span><span>Guides are preview only</span></div>
+      </section>
+    </div>
+  </main>
+  <script id="ink-data" type="application/json">/*__TINTA__*/</script>
+  <script>/*__CODIGO__*/</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+my-bank.json
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.tif
+*.tiff
+*.pdf
